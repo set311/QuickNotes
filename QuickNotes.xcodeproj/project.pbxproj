@@ -11,7 +11,7 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		269987642F0248CB00F40AD3 /* QuickNotes */ = {
+		265227D32F030A2E0022A205 /* QuickNotes */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = QuickNotes;
 			sourceTree = "<group>";
@@ -32,8 +32,8 @@
 		269987592F0248CB00F40AD3 = {
 			isa = PBXGroup;
 			children = (
-				269987642F0248CB00F40AD3 /* QuickNotes */,
 				269987632F0248CB00F40AD3 /* Products */,
+				265227D32F030A2E0022A205 /* QuickNotes */,
 			);
 			sourceTree = "<group>";
 		};
@@ -61,7 +61,7 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				269987642F0248CB00F40AD3 /* QuickNotes */,
+				265227D32F030A2E0022A205 /* QuickNotes */,
 			);
 			name = QuickNotes;
 			packageProductDependencies = (
