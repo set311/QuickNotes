@@ -9,34 +9,56 @@ import SwiftUI
 
 struct SidebarView : View {
     
-    @State private var selectedFolder:String = "all"
-    
-    let folders:[(id:String, name:String, icon:String)] = [
-        ("all", "All Notes", "tray.full"),
-        ("work", "Work", "briefcase"),
-        ("personal", "Personal", "person"),
-        ("ideas", "Ideas", "lightbulb")
-    ]
-    
-    let tags:[String] = ["urgent", "review", "meeting"]
-    
+    @ObservedObject var coordinator: AppCoordinator
+
     var body: some View {
         
-        List(selection: $selectedFolder){
-            Section("Folders"){
-                ForEach(self.folders, id: \.id ){
-                    folder in Label(folder.name, systemImage: folder.icon).tag(folder.id)
+        List{
+              Section("Folders"){
+                
+                SidebarRow(
+                    name: "All Notes",
+                    icon: "tray.full",
+                    isSelected: coordinator.selectedFolder == nil
+                )
+                .onTapGesture {
+                    coordinator.selectFolder(nil)
+                              }
+                
+                // Actual folders
+                ForEach(coordinator.folders) {
+                    folder in SidebarRow(
+                    name: folder.name,
+                    icon: folder.icon,
+                    isSelected: coordinator.selectedFolder?.id == folder.id
+                    ).onTapGesture {
+                        coordinator.selectFolder(folder)}
                     }
-                }
-                Section("Tags"){
-                    ForEach(self.tags, id: \.self){
-                        tag in Label(tag, systemImage: "tag").tag("tag-\(tag)")
-                }
                 }
         }.listStyle(.sidebar)
     }
 }
 
+struct SidebarRow: View {
+    let name: String
+    let icon: String
+    let isSelected: Bool
+    
+    var body: some View {
+        HStack {
+            Image(systemName: icon)
+                .frame(width: 20)
+            Text(name)
+            Spacer()
+        }
+        .padding(.vertical, 4)
+        .padding(.horizontal, 8)
+        .background(isSelected ? Color.accentColor.opacity(0.2) : Color.clear)
+        .cornerRadius(6)
+    }
+}
+
 #Preview {
-    SidebarView().frame(width: 300, height: 400)
+    SidebarView(coordinator: .preview)
+        .frame(width: 300, height: 400)
 }

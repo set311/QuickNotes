@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct ContentView: View {
+    
+    @StateObject private var coordinator = AppCoordinator.preview
+
     var body: some View {
         
         VStack(spacing:0){
@@ -15,10 +18,10 @@ struct ContentView: View {
             Divider()
             
             HSplitView{
-                SidebarView()
+                SidebarView(coordinator: self.coordinator)
                     .frame(minWidth: 150, idealWidth: 200, maxWidth: 250)
                 
-                NoteListView()
+                NoteListView(coordinator: self.coordinator)
                     .frame(minWidth: 200, idealWidth: 280, maxWidth: 350)
                 
                 EditorView()
