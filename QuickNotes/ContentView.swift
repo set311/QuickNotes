@@ -24,13 +24,13 @@ struct ContentView: View {
                 NoteListView(coordinator: self.coordinator)
                     .frame(minWidth: 200, idealWidth: 280, maxWidth: 350)
                 
-                EditorView()
+                EditorView(coordinator: self.coordinator)
                     .frame(minWidth: 300, idealWidth: 500)
             }
             
             Divider()
             
-            StatusBarView(noteCount: 3, statusText: "Saved")
+                StatusBarView(coordinator: self.coordinator)
         }
         
     }

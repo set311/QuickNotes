@@ -9,34 +9,32 @@ import SwiftUI
 
 struct EditorView: View{
     
-    @State var content: String = """
-    # Q1 Planning Meeting
+    @ObservedObject var coordinator: AppCoordinator
     
-    Discussed roadmap priorities with the team.
     
-    ## Action Items
-    - Finalize feature specs
-    - Schedule design review
-    - Update project timeline
-    """
     
     var body: some View{
-        VStack(spacing:0){
-            if content.isEmpty{
-                self.emptyState
-            }else{
-                self.textEditor
+        VStack(spacing: 0) {
+            if let note = coordinator.selectedNote {
+                textEditor(for: note)
+            } else {
+                        emptyState
+                    }
+         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color(nsColor: .textBackgroundColor))
+    }
+    
+    private func textEditor(for note: Note) -> some View {
+            // For now, just display - editing comes in Phase 3
+            ScrollView {
+                Text(note.content)
+                    .font(.body)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding()
+                    .textSelection(.enabled)
             }
         }
-    }
-    
-    private var textEditor: some View{
-        TextEditor(text: $content)
-            .font(.body)
-            .scrollContentBackground(.hidden)
-            .padding()
-    }
-    
     
     private var emptyState : some View{
         VStack(spacing: 12) {
@@ -52,13 +50,17 @@ struct EditorView: View{
     }
 }
 
-#Preview("With Content") {
-    EditorView()
+#Preview("With Content"){
+    
+    let coordinator = AppCoordinator.preview
+        coordinator.selectedNote = coordinator.notes.first
+    return EditorView(coordinator: coordinator)
         .frame(width: 500, height: 400)
+    
 }
 
 #Preview("Empty State") {
-    EditorView(content: "")
+    EditorView(coordinator: .preview)
         .frame(width: 500, height: 400)
         .onAppear {
             // Would need a way to show empty - we'll fix this

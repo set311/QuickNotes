@@ -8,18 +8,23 @@
 import SwiftUI
 
 struct StatusBarView: View {
-    let noteCount : Int
-    let statusText:String
+    
+    @ObservedObject var coordinator: AppCoordinator
+
     
     var body: some View {
         
         HStack{
             
-            Text("📝 \(noteCount) notes").font(.caption).foregroundStyle(.secondary)
+            Text("📝 \(self.coordinator.filteredNotes.count) notes")
+                .font(.caption)
+                .foregroundStyle(.secondary)
             
             Spacer()
             
-            Text(statusText).font(.caption).foregroundStyle(.secondary)
+            Text("")
+                .font(.caption)
+                .foregroundStyle(.secondary)
             
         }.padding(.horizontal)
          .padding(.vertical, 6)
@@ -28,13 +33,8 @@ struct StatusBarView: View {
 }
 
 #Preview {
-    VStack(spacing:20){
-        StatusBarView(noteCount: 3, statusText: "Saved")
-        StatusBarView(noteCount: 12, statusText: "Saving ..")
-        StatusBarView(noteCount: 0, statusText: "")
-
-    }.frame(width:400)
-    
+    StatusBarView(coordinator: .preview)
+           .frame(width: 400)
 }
 
 
