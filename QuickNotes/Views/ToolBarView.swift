@@ -12,7 +12,7 @@ struct ToolBarView: View {
     @State private var searchText: String = ""
     
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 0) {
            
             //Search field
             HStack{
@@ -34,27 +34,27 @@ struct ToolBarView: View {
                 .background(Color(nsColor: .controlBackgroundColor))
                 .cornerRadius(8)
                 .frame(maxWidth: 300)
-            
+
+            Spacer()
+            // Action buttons
+            Button(action: { print("New note tapped") }) {
+                Image(systemName: "plus")
+            }
+            .keyboardShortcut("n", modifiers: .command)
+                        
+            Button(action: { print("Settings tapped") }) {
+                Image(systemName: "gearshape")
+            }
         }
         .padding(.horizontal)
         .padding(.vertical, 8)
+                
         
-        Spacer()
-        
-        // Action buttons
-        Button(action: { print("New note tapped") }) {
-            Image(systemName: "plus")
-        }
-        .keyboardShortcut("n", modifiers: .command)
-                    
-        Button(action: { print("Settings tapped") }) {
-            Image(systemName: "gearshape")
-        }
 
     }
 }
 
 #Preview {
     ToolBarView()
-        .frame(width: 400, height: 30)
+        .frame(width: 400, height: 100)
 }
