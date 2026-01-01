@@ -11,7 +11,7 @@ struct ToolBarView: View {
     
     
     @ObservedObject var coordinator : AppCoordinator
-    @State private var searchText: String = ""
+    
     
     
     var body: some View {
@@ -22,11 +22,13 @@ struct ToolBarView: View {
 
             Spacer()
             // Action buttons
-            Button(action: { self.coordinator.createNote() }) {
-                Image(systemName: "plus")
+            Button(action: {
+                    self.coordinator.createNote() }) {
+                    Image(systemName: "plus")
             }
             .keyboardShortcut("n", modifiers: .command)
                         
+            
             Button(action: { print("Settings tapped") }) {
                 Image(systemName: "gearshape")
             }
@@ -37,15 +39,18 @@ struct ToolBarView: View {
     }
     
     private var searchField: some View {
+    
             HStack {
                 Image(systemName: "magnifyingglass")
                     .foregroundStyle(.secondary)
                 
-                TextField("Search notes...", text: $searchText)
+                TextField("Search notes...", text: $coordinator.searchQuery)
                     .textFieldStyle(.plain)
                 
-                if !searchText.isEmpty {
-                    Button(action: { searchText = "" }) {
+                if !coordinator.searchQuery.isEmpty {
+                    Button(action: {
+                        coordinator.clearSearch()
+                    }) {
                         Image(systemName: "xmark.circle.fill")
                             .foregroundStyle(.secondary)
                     }

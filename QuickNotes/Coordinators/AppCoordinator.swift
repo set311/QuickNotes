@@ -18,6 +18,9 @@ class AppCoordinator : ObservableObject{
     @Published var selectedFolder: Folder?
     @Published var selectedNote: Note?
     
+    @Published var searchQuery: String = ""
+    
+    
     
     init(folders: [Folder] = [], notes: [Note] = []) {
         self.folders = folders
@@ -25,12 +28,24 @@ class AppCoordinator : ObservableObject{
     }
     
     var filteredNotes:[Note]{
+        
         var result = notes
+        
         if let folder = selectedFolder{
             result = result.filter({$0.folderId == folder.id})
         }
-        return result
+        
+        if !searchQuery.isEmpty{
+            result = result.filter{
+                note in
+                    note.title.localizedCaseInsensitiveContains(searchQuery) ||
+                    note.content.localizedCaseInsensitiveContains(searchQuery)
+            }
+        }
+        
+        return result.sorted{ $0.updatedAt > $1.updatedAt }
     }
+    
     
     func selectFolder(_ folder: Folder?){
         self.selectedFolder = folder
@@ -51,6 +66,9 @@ class AppCoordinator : ObservableObject{
         
         self.notes.insert(note, at: 0)
         selectedNote = note
+        
+        searchQuery = ""
+        
     }
     
     func deleteNote(_ note:Note){
@@ -80,8 +98,13 @@ class AppCoordinator : ObservableObject{
     }
     
     
+    func search(query:String){
+        self.searchQuery = query
+    }
     
-    
+    func clearSearch(){
+        self.searchQuery = ""
+    }
     
     
 }
