@@ -9,35 +9,20 @@ import SwiftUI
 
 struct ToolBarView: View {
     
+    
+    @ObservedObject var coordinator : AppCoordinator
     @State private var searchText: String = ""
+    
     
     var body: some View {
         HStack(spacing: 0) {
            
             //Search field
-            HStack{
-                Image(systemName: "magnifyingglass")
-                                    .foregroundStyle(.secondary)
-                                
-                TextField("Search notes...", text: $searchText)
-                                    .textFieldStyle(.plain)
-                                
-                if !searchText.isEmpty {
-                    Button(action: { searchText = "" }) {
-                        Image(systemName: "xmark.circle.fill")
-                                            .foregroundStyle(.secondary)
-                        }
-                        .buttonStyle(.plain)
-                }
-            }
-                .padding(8)
-                .background(Color(nsColor: .controlBackgroundColor))
-                .cornerRadius(8)
-                .frame(maxWidth: 300)
+            searchField
 
             Spacer()
             // Action buttons
-            Button(action: { print("New note tapped") }) {
+            Button(action: { self.coordinator.createNote() }) {
                 Image(systemName: "plus")
             }
             .keyboardShortcut("n", modifiers: .command)
@@ -49,12 +34,32 @@ struct ToolBarView: View {
         .padding(.horizontal)
         .padding(.vertical, 8)
                 
-        
-
     }
+    
+    private var searchField: some View {
+            HStack {
+                Image(systemName: "magnifyingglass")
+                    .foregroundStyle(.secondary)
+                
+                TextField("Search notes...", text: $searchText)
+                    .textFieldStyle(.plain)
+                
+                if !searchText.isEmpty {
+                    Button(action: { searchText = "" }) {
+                        Image(systemName: "xmark.circle.fill")
+                            .foregroundStyle(.secondary)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .padding(8)
+            .background(Color(nsColor: .controlBackgroundColor))
+            .cornerRadius(8)
+            .frame(maxWidth: 300)
+        }
 }
 
 #Preview {
-    ToolBarView()
+    ToolBarView(coordinator: .preview)
         .frame(width: 400, height: 100)
 }

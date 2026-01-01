@@ -11,30 +11,39 @@ struct EditorView: View{
     
     @ObservedObject var coordinator: AppCoordinator
     
-    
-    
     var body: some View{
+        
         VStack(spacing: 0) {
-            if let note = coordinator.selectedNote {
-                textEditor(for: note)
+        
+            if coordinator.selectedNote != nil {
+                textEditor
             } else {
-                        emptyState
-                    }
+                    emptyState
+            }
          }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color(nsColor: .textBackgroundColor))
     }
     
-    private func textEditor(for note: Note) -> some View {
-            // For now, just display - editing comes in Phase 3
-            ScrollView {
-                Text(note.content)
-                    .font(.body)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding()
-                    .textSelection(.enabled)
-            }
+    private var textEditor: some View {
+            TextEditor(text: self.cotentBinding)
+                .font(.body)
+                .scrollContentBackground(.hidden)
+                .padding()
         }
+    
+    private var cotentBinding: Binding<String>{
+        Binding(
+            get:{
+                self.coordinator.selectedNote?.content ?? ""
+            },
+            set:{
+                newValue in
+                self.coordinator.updateNote(content: newValue)
+            }
+        )
+    }
+    
     
     private var emptyState : some View{
         VStack(spacing: 12) {

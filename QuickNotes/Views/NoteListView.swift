@@ -26,6 +26,14 @@ struct NoteListView: View{
                      ).onTapGesture{
                          coordinator.selectNote(note)
                     }
+                     .contextMenu{
+                         Button(role: .destructive ){
+                             self.coordinator.deleteNote(note)
+                         }
+                     label: {
+                         Label("Delete", systemImage:"trash")
+                         }
+                     }
                 }
             }.padding(8)
         }

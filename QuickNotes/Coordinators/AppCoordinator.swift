@@ -41,5 +41,48 @@ class AppCoordinator : ObservableObject{
         self .selectedNote = note
     }
     
+    
+    func createNote(){
+        let note = Note(
+            title: "Untitled",
+            content:"",
+            folderId: self.selectedFolder?.id
+        )
+        
+        self.notes.insert(note, at: 0)
+        selectedNote = note
+    }
+    
+    func deleteNote(_ note:Note){
+        notes.removeAll{$0.id == note.id }
+        
+        if selectedNote?.id == note.id{
+            selectedNote = nil
+        }
+    }
+    
+    func updateNote(content:String){
+        
+        guard var note = selectedNote else {return}
+        
+        note.content = content
+        
+        // Auto-generate title from first line
+        let firstLine = content.components(separatedBy: .newlines).first ?? ""
+        note.title = firstLine.isEmpty ? "Untitled" : String(firstLine.prefix(50))
+        
+        note.updatedAt = Date()
+        
+        if let index = notes.firstIndex(where:{$0.id == note.id}){
+            self.notes[index] = note
+        }
+        selectedNote = note
+    }
+    
+    
+    
+    
+    
+    
 }
 

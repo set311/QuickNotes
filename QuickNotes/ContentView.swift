@@ -14,7 +14,8 @@ struct ContentView: View {
     var body: some View {
         
         VStack(spacing:0){
-            ToolBarView()
+            
+            ToolBarView(coordinator: self.coordinator)
             Divider()
             
             HSplitView{
